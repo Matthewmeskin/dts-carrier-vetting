@@ -22,16 +22,24 @@ const DOC_TYPES = [
   { value: 'osint_report', label: 'OSINT Report' },
   { value: 'fmcsa_screenshot', label: 'FMCSA Screenshot' },
   { value: 'safety_plan', label: 'Safety Letter' },
-  { value: 'payment_vetting_log', label: 'Payment Vetting Log' },
   { value: 'other', label: 'Other' },
 ]
+
+// Payment vetting logs are made by running payment vetting (the AI reads the
+// load documents against the NOA on file and files its report here), never
+// uploaded by hand: an invoice filed under this type stood in for the log and
+// the AI never ran (11/25). The label stays for showing the ones on file.
+const LABELS: Record<string, string> = {
+  ...Object.fromEntries(DOC_TYPES.map((t) => [t.value, t.label])),
+  payment_vetting_log: 'Payment Vetting Log',
+}
 
 // Payment-vetting artifacts live under the Payment vetting (AP) section, not in
 // the general Documents list.
 const PAYMENT_TYPES = new Set(['payment_vetting_log', 'payment_load_doc'])
 
 function typeLabel(v?: string | null): string {
-  return DOC_TYPES.find((t) => t.value === v)?.label || v || 'Document'
+  return (v && LABELS[v]) || v || 'Document'
 }
 
 function formatBytes(bytes?: number | null): string {

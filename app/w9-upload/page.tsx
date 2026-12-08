@@ -173,9 +173,9 @@ export default function W9UploadPage() {
           />
           <CardBody>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="dts-table w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs uppercase tracking-wide text-gray-500">
+                  <tr className="border-b-2 border-line text-left text-xs uppercase tracking-wide text-ink-muted">
                     <th className="py-1 pr-3">File</th>
                     <th className="py-1 pr-3">Matched carrier</th>
                     <th className="py-1 pr-3">Status</th>
@@ -187,7 +187,7 @@ export default function W9UploadPage() {
                     const meta = STATUS_META[m.status]
                     const st = state[m.fileName]
                     return (
-                      <tr key={m.fileName} className="border-t border-gray-100">
+                      <tr key={m.fileName}>
                         <td className="py-1.5 pr-3 align-top">
                           <span className="break-all">{m.fileName}</span>
                         </td>

@@ -1344,7 +1344,7 @@ export function CarrierTable({
       <div className="hidden overflow-x-auto md:block">
         <div className="min-w-[1540px]">
           {/* Header row */}
-          <div className="flex items-center border-b border-line bg-slate-50/70 px-5 py-2 font-heading text-2xs font-semibold text-ink-faint">
+          <div className="flex items-center border-b-2 border-line bg-slate-50 px-5 py-2 font-heading text-2xs font-semibold text-ink-muted">
             <div className={COL.select}>
               <input
                 type="checkbox"
@@ -1400,8 +1400,8 @@ export function CarrierTable({
                       ref={rowVirtualizer.measureElement}
                       onClick={() => openCarrier(c.dot_number)}
                       className={cn(
-                        'absolute left-0 top-0 flex w-full cursor-pointer items-start border-b border-gray-100 px-5 py-3 text-sm hover:bg-gray-50',
-                        selected.has(c.dot_number) && 'bg-dts-blue/5'
+                        'dts-row absolute left-0 top-0 flex w-full cursor-pointer items-start px-5 py-3 text-sm',
+                        selected.has(c.dot_number) && 'dts-row-on bg-dts-blue/5'
                       )}
                       style={{ transform: `translateY(${vi.start}px)` }}
                     >

@@ -346,9 +346,9 @@ export default function ActivityLogPage() {
                   {dRows.length} carrier{dRows.length === 1 ? '' : 's'} disabled in this range.
                 </p>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="dts-table w-full text-sm">
                     <thead>
-                      <tr className="border-b border-gray-200 text-left text-xs uppercase text-gray-500">
+                      <tr className="border-b-2 border-line text-left text-xs uppercase text-ink-muted">
                         <th className="py-2 pr-3 font-medium">Disabled</th>
                         <th className="py-2 pr-3 font-medium">Carrier</th>
                         <th className="py-2 pr-3 font-medium">Source</th>
@@ -359,7 +359,7 @@ export default function ActivityLogPage() {
                       {dRows.map((r) => (
                         <tr
                           key={`${r.source}-${r.dot_number}`}
-                          className="border-b border-gray-100 align-top"
+                          className="align-top"
                         >
                           <td className="whitespace-nowrap py-2 pr-3 text-xs text-gray-500">
                             {r.disabled_at ? fmtPacific(r.disabled_at) : '—'}
@@ -452,9 +452,9 @@ export default function ActivityLogPage() {
                   {hRows.length} carrier{hRows.length === 1 ? '' : 's'} put on hold in this range.
                 </p>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="dts-table w-full text-sm">
                     <thead>
-                      <tr className="border-b border-gray-200 text-left text-xs uppercase text-gray-500">
+                      <tr className="border-b-2 border-line text-left text-xs uppercase text-ink-muted">
                         <th className="py-2 pr-3 font-medium">Held</th>
                         <th className="py-2 pr-3 font-medium">Carrier</th>
                         <th className="py-2 pr-3 font-medium">By</th>
@@ -465,7 +465,7 @@ export default function ActivityLogPage() {
                       {hRows.map((r) => (
                         <tr
                           key={r.dot_number}
-                          className="border-b border-gray-100 align-top"
+                          className="align-top"
                         >
                           <td className="whitespace-nowrap py-2 pr-3 text-xs text-gray-500">
                             {fmtPacific(r.held_at)}
@@ -550,9 +550,9 @@ export default function ActivityLogPage() {
                   {xRows.length} carrier{xRows.length === 1 ? '' : 's'} declined in this range.
                 </p>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="dts-table w-full text-sm">
                     <thead>
-                      <tr className="border-b border-gray-200 text-left text-xs uppercase text-gray-500">
+                      <tr className="border-b-2 border-line text-left text-xs uppercase text-ink-muted">
                         <th className="py-2 pr-3 font-medium">Declined</th>
                         <th className="py-2 pr-3 font-medium">Carrier</th>
                         <th className="py-2 pr-3 font-medium">By</th>
@@ -563,7 +563,7 @@ export default function ActivityLogPage() {
                       {xRows.map((r) => (
                         <tr
                           key={r.dot_number}
-                          className="border-b border-gray-100 align-top"
+                          className="align-top"
                         >
                           <td className="whitespace-nowrap py-2 pr-3 text-xs text-gray-500">
                             {fmtPacific(r.declined_at)}
@@ -665,9 +665,9 @@ export default function ActivityLogPage() {
             </p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="dts-table w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs uppercase text-gray-500">
+                  <tr className="border-b-2 border-line text-left text-xs uppercase text-ink-muted">
                     <th className="py-2 pr-3 font-medium">Time</th>
                     <th className="py-2 pr-3 font-medium">User</th>
                     <th className="py-2 pr-3 font-medium">Action</th>
@@ -679,7 +679,7 @@ export default function ActivityLogPage() {
                   {visibleRows.map((r) => {
                     const m = meta(r.event_type)
                     return (
-                      <tr key={r.id} className="border-b border-gray-100 align-top">
+                      <tr key={r.id} className="align-top">
                         <td className="whitespace-nowrap py-2 pr-3 text-xs text-gray-500">
                           {fmtPacific(r.created_at)}
                         </td>

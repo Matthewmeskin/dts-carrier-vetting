@@ -8,14 +8,18 @@ export type BadgeTone =
   | 'blue'
   | 'maroon'
 
-// Same tones as the Payables portal: a soft fill with a hairline ring.
+// Same tones as the Payables portal (dts-sage components/ui.tsx, 12/8): one meaning each.
+// Red stops for a person, amber waits, green is fine, blue is on its way, grey is only a
+// label. A coloured pill is a soft fill with no outline, so the few that need someone stand
+// out from a column of Approved; a grey label keeps a hairline, since it describes the line
+// rather than its state.
 const TONES: Record<BadgeTone, string> = {
-  green: 'bg-emerald-50 text-emerald-900 ring-emerald-200',
-  red: 'bg-red-50 text-red-800 ring-red-200',
-  amber: 'bg-amber-50 text-amber-900 ring-amber-200',
-  gray: 'bg-slate-100 text-slate-700 ring-slate-200',
-  blue: 'bg-brandblue-50 text-brandblue-800 ring-brandblue-200',
-  maroon: 'bg-maroon-50 text-maroon-800 ring-maroon-200',
+  green: 'bg-emerald-50 text-emerald-900',
+  red: 'bg-maroon-50 text-maroon-800',
+  amber: 'bg-amber-100 text-amber-900',
+  gray: 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200',
+  blue: 'bg-brandblue-100 text-brandblue-800',
+  maroon: 'bg-maroon-50 text-maroon-800',
 }
 
 export function Badge({
@@ -30,7 +34,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-semibold leading-4 ring-1 ring-inset',
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4',
         TONES[tone],
         className
       )}

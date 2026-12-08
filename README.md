@@ -95,3 +95,9 @@ Two workflows drive the portal (see `docs/n8n-workflows.md`):
   without secrets present; real env vars are read at request time.
 - The portal assumes the database is populated by the n8n automations and by the
   portal's own API routes; it does not perform its own scheduled jobs.
+- Lists and status pills match the Payables portal (dts-sage, 12/8). `.dts-table`
+  and `.dts-row` in `app/globals.css` give quieter column names, a soft rule
+  between rows, and a blue edge on the row under the pointer or ticked.
+  `components/ui/Badge.tsx` uses the portal's colours, one meaning each: red stops
+  for a person, amber waits, green is fine, blue is on its way, and grey (with a
+  hairline) is only a label. Change these together with the portal.

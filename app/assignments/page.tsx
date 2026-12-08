@@ -199,9 +199,9 @@ function WorkloadTable({
       />
       <CardBody className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="dts-table w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-100 text-left text-xs uppercase tracking-wide text-gray-500">
+              <tr className="border-b-2 border-line text-left text-xs uppercase tracking-wide text-ink-muted">
                 <th className="px-5 py-2">Person</th>
                 <th className="px-3 py-2 text-right">Active carriers</th>
                 <th className="px-3 py-2 text-right">Needs review</th>
@@ -216,7 +216,7 @@ function WorkloadTable({
                 const name = memberName(m)
                 const mine = me?.id === m.id
                 return (
-                  <tr key={m.id} className="border-b border-gray-100">
+                  <tr key={m.id}>
                     <td className="px-5 py-2.5">
                       <div className="flex items-center gap-2">
                         <span
@@ -558,9 +558,9 @@ function Distribute({
 
         {preview && (
           <div className="overflow-x-auto rounded-md border border-gray-200">
-            <table className="w-full text-sm">
+            <table className="dts-table w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+                <tr className="border-b-2 border-line bg-gray-50 text-left text-xs uppercase tracking-wide text-ink-muted">
                   <th className="px-4 py-2">Person</th>
                   <th className="px-3 py-2 text-right">Gets</th>
                   <th className="px-3 py-2">Letters</th>
@@ -570,7 +570,7 @@ function Distribute({
               </thead>
               <tbody>
                 {preview.buckets.map((b) => (
-                  <tr key={b.assigneeId} className="border-b border-gray-100">
+                  <tr key={b.assigneeId}>
                     <td className="px-4 py-2 font-medium text-gray-900">{b.name}</td>
                     <td className="px-3 py-2 text-right">{b.count}</td>
                     <td className="px-3 py-2 text-gray-700">{b.letters}</td>

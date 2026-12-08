@@ -57,9 +57,9 @@ export function ScheduledVehicles({
       </button>
       {open && (
         <div className="max-h-80 overflow-auto border-t border-gray-100">
-          <table className="w-full text-sm">
+          <table className="dts-table w-full text-sm">
             <thead className="sticky top-0 bg-white">
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+              <tr className="border-b-2 border-line text-left text-xs uppercase tracking-wide text-ink-muted">
                 <th className="px-3 py-2">VIN</th>
                 <th className="px-3 py-2">Vehicle</th>
                 <th className="px-3 py-2">Type</th>
@@ -68,7 +68,7 @@ export function ScheduledVehicles({
             </thead>
             <tbody>
               {list.map((v) => (
-                <tr key={v.vin} className="border-b border-gray-100 last:border-0">
+                <tr key={v.vin} className="last:border-0">
                   <td className="px-3 py-1.5 font-mono text-xs text-gray-700">{v.vin}</td>
                   <td className="px-3 py-1.5 text-gray-900">
                     {[v.year, v.make, v.model].filter(Boolean).join(' ') || '—'}

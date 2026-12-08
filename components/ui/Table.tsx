@@ -9,7 +9,7 @@ export function Table({
 }) {
   return (
     <div className="scrollbar-thin w-full overflow-x-auto">
-      <table className={cn('w-full border-collapse text-sm', className)}>
+      <table className={cn('dts-table w-full border-collapse text-sm', className)}>
         {children}
       </table>
     </div>
@@ -18,7 +18,7 @@ export function Table({
 
 export function THead({ children }: { children: React.ReactNode }) {
   return (
-    <thead className="bg-slate-50/70 text-left font-heading text-2xs font-semibold uppercase tracking-wider text-ink-faint">
+    <thead className="bg-slate-50 text-left font-heading text-2xs font-semibold uppercase tracking-wider text-ink-muted">
       {children}
     </thead>
   )
@@ -34,7 +34,7 @@ export function TH({
   return (
     <th
       className={cn(
-        'whitespace-nowrap border-b border-line px-3 py-2 font-semibold',
+        'whitespace-nowrap border-b-2 border-line px-3 py-2 font-semibold',
         className
       )}
     >
@@ -44,7 +44,8 @@ export function TH({
 }
 
 export function TBody({ children }: { children: React.ReactNode }) {
-  return <tbody className="divide-y divide-line/70">{children}</tbody>
+  // The rule between rows comes from .dts-table in globals.css, a shade softer than a card's edge.
+  return <tbody>{children}</tbody>
 }
 
 export function TR({
@@ -58,7 +59,7 @@ export function TR({
 }) {
   return (
     <tr
-      className={cn('transition hover:bg-slate-50', className)}
+      className={cn('transition', className)}
       onClick={onClick}
     >
       {children}
@@ -74,7 +75,7 @@ export function TD({
   className?: string
 }) {
   return (
-    <td className={cn('px-3 py-2.5 align-middle text-gray-700', className)}>
+    <td className={cn('px-3 py-2 align-middle text-gray-700', className)}>
       {children}
     </td>
   )

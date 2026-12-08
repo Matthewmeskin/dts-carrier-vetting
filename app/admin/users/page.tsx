@@ -180,9 +180,9 @@ export default function AdminUsersPage() {
         <CardHeader title={`Team (${users.length})`} />
         <CardBody>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="dts-table w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                <tr className="border-b-2 border-line text-left text-xs uppercase tracking-wide text-ink-muted">
                   <th className="px-2 py-2">User</th>
                   <th className="px-2 py-2">Role</th>
                   <th className="px-2 py-2">Added</th>
@@ -192,7 +192,7 @@ export default function AdminUsersPage() {
               </thead>
               <tbody>
                 {users.map((u) => (
-                  <tr key={u.id} className="border-b border-gray-100">
+                  <tr key={u.id}>
                     <td className="px-2 py-2">
                       <div className="font-medium text-gray-900">{u.full_name || u.email}</div>
                       {u.full_name && (

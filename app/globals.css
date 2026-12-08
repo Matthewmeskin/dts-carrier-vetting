@@ -20,6 +20,8 @@
   --subtle: 248 250 252; /* slate-50: table heads, card headers */
   --card: 255 255 255;
   --page: 247 248 250; /* the body behind everything */
+  --line-soft: 238 241 244; /* #EEF1F4: the rule between table rows, quieter than a card's edge */
+  --rec-info: 0 99 160; /* the blue edge on the hovered or picked row */
   color-scheme: light;
 }
 @media screen {
@@ -33,6 +35,8 @@
     --subtle: 28 35 44; /* #1C232C */
     --card: 22 28 36; /* #161C24 */
     --page: 15 20 26; /* #0F141A */
+    --line-soft: 34 42 51; /* #222A33 */
+    --rec-info: 96 165 250;
     color-scheme: dark;
   }
 }
@@ -62,6 +66,33 @@ h4 {
 
 * {
   box-sizing: border-box;
+}
+
+/* Lists, the same as the Payables portal (dts-sage web/app/globals.css, 12/8): column names a
+   step quieter than the rows, a soft rule between rows so a table reads as rows and not as a
+   grid, and a blue edge on the row under the pointer so the eye keeps its place across a wide
+   row. .dts-table is set by components/ui/Table.tsx; .dts-row is for a list built from divs
+   (the carrier list). Change it together with the portal. */
+.dts-table tbody td {
+  border-bottom: 1px solid rgb(var(--line-soft));
+}
+.dts-table tbody tr:hover,
+.dts-row:hover {
+  background-color: rgb(240 247 252 / 0.6);
+}
+.dts-table tbody tr:hover > td:first-child:not([colspan]),
+.dts-row:hover,
+.dts-row.dts-row-on {
+  box-shadow: inset 3px 0 0 rgb(var(--rec-info));
+}
+.dts-row {
+  border-bottom: 1px solid rgb(var(--line-soft));
+}
+@media screen {
+  .dark .dts-table tbody tr:hover,
+  .dark .dts-row:hover {
+    background-color: rgb(93 176 230 / 0.07);
+  }
 }
 
 /* Thin scrollbars for tables */

@@ -160,9 +160,9 @@ function LocationTable({
   return (
     <div>
       <div className="max-h-96 overflow-auto rounded-md border border-gray-100">
-      <table className="w-full text-sm">
+      <table className="dts-table w-full text-sm">
         <thead className="sticky top-0 z-10 bg-white">
-          <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+          <tr className="border-b-2 border-line text-left text-xs uppercase tracking-wide text-ink-muted">
             {th('vehicle', 'Vehicle')}
             {th('vin', 'VIN / Plate')}
             <th className="px-3 py-2">Location</th>
@@ -176,7 +176,7 @@ function LocationTable({
             return (
               <tr
                 key={i}
-                className="border-b border-gray-100 last:border-0 align-top"
+                className="align-top"
               >
                 <td className="px-3 py-2">
                   <div className="font-medium text-gray-900">

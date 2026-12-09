@@ -16,8 +16,10 @@ function sanitizeName(name: string): string {
 //
 // Called by the n8n workflow when the vetting-log PDF is ready. Attaches it to
 // the carrier's Documents (as a `payment_vetting_log`) and stamps the Activity
-// timeline. The PDF arrives as base64 (`contentBase64`) — vetting-log PDFs are
-// small — or, if the workflow uploaded straight to Storage, as `storagePath`.
+// timeline. The PDF arrives as base64 (`contentBase64`) when it is small enough
+// to post, or as the `storagePath` /api/webhooks/payment-vetting-merge gave back
+// for a packet too large to post (with `fileSizeBytes`). Only a path under the
+// carrier's own payment-vetting folder is taken.
 export async function POST(request: Request) {
   if (!(await isMachineOrSessionAuthorized(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -40,6 +42,13 @@ export async function POST(request: Request) {
     const mimeType = body?.mimeType ? String(body.mimeType) : 'application/pdf'
     let storagePath: string | null = body?.storagePath ? String(body.storagePath) : null
     let fileSize: number | null = null
+    if (storagePath) {
+      if (!storagePath.startsWith(`${dot}/payment-vetting/`) || storagePath.includes('..')) {
+        return NextResponse.json({ error: 'storagePath is not this carrier\'s' }, { status: 400 })
+      }
+      const n = Number(body?.fileSizeBytes)
+      if (Number.isFinite(n) && n > 0) fileSize = Math.round(n)
+    }
 
     // If the PDF came as base64, upload it to Storage now.
     if (!storagePath && body?.contentBase64) {

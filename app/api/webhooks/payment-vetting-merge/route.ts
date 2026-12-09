@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { PDFDocument } from 'pdf-lib'
+import { supabaseAdmin } from '@/lib/supabase'
 import { isMachineOrSessionAuthorized } from '@/lib/machineAuth'
 import { getCarrierContext } from '@/lib/carrierContext'
 import { buildCarrierProfileHtml } from '@/lib/carrierProfileHtml'
@@ -32,6 +33,14 @@ async function renderHtmlToPdf(html: string): Promise<Uint8Array | null> {
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
+const BUCKET = 'carrier-documents'
+// Vercel takes about 4.5 MB a request. The workflow posts the packet back to
+// /api/webhooks/payment-vetting-result as base64 (a third larger than the file)
+// beside the extraction, so a packet past this size cannot come back that way.
+// It was refused with a 413 and no log landed on the carrier (12/9, load 136097:
+// a 5.7 MB packet). Keep in step with KEEP_MAX in the workflow's Prep Outputs.
+const INLINE_MAX_BYTES = 2_900_000
+
 // POST /api/webhooks/payment-vetting-merge
 //
 // Combine the rendered vetting-log PDF with the original uploaded load documents
@@ -41,6 +50,11 @@ export const runtime = 'nodejs'
 // and gets back the merged PDF as raw application/pdf bytes (n8n reads it as the
 // binary attachment). Best-effort: an original that can't be embedded (e.g. TIFF)
 // is skipped rather than failing the whole merge.
+//
+// A packet too large to post back (INLINE_MAX_BYTES) is stored here, where the
+// bytes already are, and its `storagePath` is returned with it. The workflow
+// passes that path to /api/webhooks/payment-vetting-result in place of the
+// file, so the carrier keeps the whole packet whatever its size.
 export async function POST(request: Request) {
   if (!(await isMachineOrSessionAuthorized(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -133,10 +147,25 @@ export async function POST(request: Request) {
     }
 
     const out = await merged.save()
+
+    // Too large to post back: keep it now and hand back where it is. If the
+    // store fails, the workflow falls back to saving the report alone.
+    let storagePath: string | null = null
+    if (dot && out.byteLength > INLINE_MAX_BYTES) {
+      const path = `${dot}/payment-vetting/${Date.now()}-payment-vetting-log.pdf`
+      const { error: upErr } = await supabaseAdmin.storage
+        .from(BUCKET)
+        .upload(path, Buffer.from(out), { contentType: 'application/pdf', upsert: true })
+      if (upErr) skipped.push(`storing the packet (${upErr.message})`)
+      else storagePath = path
+    }
+
     // Return the merged PDF as base64 JSON — easier for the n8n workflow to
     // carry through Code nodes than raw bytes (which n8n may spool to disk).
     return NextResponse.json({
       mergedBase64: Buffer.from(out).toString('base64'),
+      storagePath,
+      sizeBytes: out.byteLength,
       skipped,
     })
   } catch (err: any) {

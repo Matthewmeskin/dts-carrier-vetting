@@ -144,6 +144,19 @@ export async function POST(
       return NextResponse.json({ error: 'Missing storagePath' }, { status: 400 })
     }
 
+    // A payment vetting log is the AI's report, filed by the payment vetting
+    // workflow (webhooks/payment-vetting-result). An invoice uploaded under this
+    // type would stand in for it and the AI check would never run.
+    if (String(body.documentType ?? '') === 'payment_vetting_log') {
+      return NextResponse.json(
+        {
+          error:
+            'A payment vetting log cannot be uploaded by hand. Run payment vetting with the invoice instead (Run vetting log in the payables portal, or Payment vetting on this carrier), and the AI files the log.',
+        },
+        { status: 400 }
+      )
+    }
+
     const docRow = {
       carrier_id: (carrier as any).id,
       dot_number: dot,
